@@ -62,6 +62,8 @@ const upload = () => {
         setStatusText('Analysis complete! Redirecting...');
         // navigate(`/feedback/${uuid}`);
         console.log(data);
+
+        navigate(`/resume/${uuid}`);
     }
         
         
