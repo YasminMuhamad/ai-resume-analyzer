@@ -1,5 +1,6 @@
 import React, { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import FileUploader from '~/components/FileUploader'
 import Navbar from '~/components/Navbar'
 import { prepareInstructions } from '~/constants';
@@ -60,14 +61,9 @@ const upload = () => {
         data.feedback = JSON.parse(feedbackText);
         await kv.set(`resume:${uuid}`, JSON.stringify(data));
         setStatusText('Analysis complete! Redirecting...');
-        // navigate(`/feedback/${uuid}`);
-        console.log(data);
 
         navigate(`/resume/${uuid}`);
     }
-        
-        
-
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -77,61 +73,50 @@ const upload = () => {
         const companyName = formData.get('company-name') as string;
         const jobTitle = formData.get('job-title') as string;
         const jobDescription = formData.get('job-description') as string;
-        
-        // if (!file) return;
 
         if (!companyName || !jobTitle || !jobDescription || !file) {
-            alert('Please fill in all fields and upload a resume.');
+            toast.error('Please fill in all fields and upload a resume.');
             return;
         }
 
         handleAnalyze({ companyName, jobTitle, jobDescription, file });
-        // console.log('Company Name:', companyName);
-        // console.log('Job Title:', jobTitle);
-        // console.log('Job Description:', jobDescription);
-        // console.log('Selected File:', file);
-        // setisProcessing(true)
-        // setstatusText('Processing your resume...')
     }
 
     return (
-    <main className="bg-[url('/images/bg-main.svg')] bg-cover ">
+    <main className="bg-[url('/images/bg-main.svg')] bg-cover min-h-screen px-4 sm:px-6 lg:px-8">
     <Navbar />
 
-    <section className="main-section">
-        <div className="page-heading py-16">
+    <section className="main-section w-full max-w-4xl mx-auto px-2">
+        <div className="page-heading py-8 sm:py-16 w-full">
             <h1>Smart feedback for your dream job</h1>
             {isProcessing ? (
-                <>
+                <div className="flex flex-col items-center justify-center gap-4 w-full">
                     <h2>{statusText}</h2>
-                    <img src="/images/resume-scan.gif" alt="Loading..." className="w-full" />  
-                </>
-                
+                    <img src="/images/resume-scan.gif" alt="Loading..." className="w-full max-w-md object-contain" />  
+                </div>
             ) : (
                 <h2>Drop your resume for an ATS score and improvement tips.</h2>
             )}
             {!isProcessing ? (
-                <form onSubmit={handleSubmit} id="upload-form" className="flex flex-col gap-4 mt-8">
-                    <div className="form-div">
+                <form onSubmit={handleSubmit} id="upload-form" className="flex flex-col gap-4 mt-6 sm:mt-8 w-full">
+                    <div className="form-div w-full">
                         <label htmlFor="company-name">Company Name</label>
-                        <input type="text" id="company-name" name="company-name" />
+                        <input type="text" id="company-name" name="company-name" className="w-full" />
                     </div>
-                    <div className="form-div">
+                    <div className="form-div w-full">
                         <label htmlFor="job-title">Job Title</label>
-                        <input type="text" id="job-title" name="job-title" />
+                        <input type="text" id="job-title" name="job-title" className="w-full" />
                     </div>
-                    <div className="form-div">
+                    <div className="form-div w-full">
                         <label htmlFor="job-description">Job Description</label>
-                        <textarea rows={5} id="job-description" name="job-description" />
+                        <textarea rows={5} id="job-description" name="job-description" className="w-full" />
                     </div>
-                    <div className="form-div">
+                    <div className="form-div w-full">
                         <label htmlFor="uploader">Upload Resume</label>
-                        {/* <FileUploader onFileSelect={handleFileSelect} /> */}
                         <FileUploader file={file} onFileSelect={handleFileSelect} />
                     </div>
 
-                    {/* <input type="file" accept=".pdf,.doc,.docx" /> */}
-                    <button className="primary-button" type="submit">Analyze Resume</button>
+                    <button className="primary-button w-full mt-2" type="submit">Analyze Resume</button>
                 </form>
             ) : (
                 <></>
