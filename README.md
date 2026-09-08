@@ -1,87 +1,63 @@
-# Welcome to React Router!
+# 🚀 Resumind - AI Resume Analyzer & Feedback Platform
 
-A modern, production-ready template for building full-stack React applications using React Router.
+**Resumind** is a modern, AI-powered web application built to analyze resumes, provide detailed feedback, score ATS compatibility, and deliver actionable optimization insights for job seekers.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+---
 
-## Features
+## 🌐 Live Demo
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+Check out the live application hosted on Puter:
+👉 **[Resumind - Live App](https://puter.com/app/jsm-ai-resume-analyzer-cm3p)**
 
-## Getting Started
+---
+
+## ✨ Features
+
+- 📄 **Resume Preview & Analysis**: Instant side-by-side view of the original resume alongside AI-generated review cards.
+- 🎯 **ATS Compatibility Scoring**: Detailed evaluation and breakdown of how well the resume performs through Applicant Tracking Systems.
+- 🔎 **User Search & Filtering**: Fast and real-time keyword search and category filtering for easily navigating feedback records.
+- 📥 **Multi-Page PDF Export**: Export comprehensive feedback reports into crisp, high-resolution multi-page PDF documents.
+- 📱 **Fully Responsive UI**: Seamlessly designed layout optimized for desktops, tablets, and mobile devices.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend Framework**: [React](https://react.dev/) / [React Router](https://reactrouter.com/) (Remix-style data loading)
+- **Styling & UI**: [Tailwind CSS v4](https://tailwindcss.com/)
+- **State & Backend Integration**: [Puter API / Puter Store](https://puter.com/) (KV Storage & File System)
+- **PDF Generation**: [html2canvas-pro](https://github.com/niklasvh/html2canvas) & [jsPDF](https://github.com/parallax/jsPDF)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have Node.js (v18 or higher) installed on your system.
 
 ### Installation
 
-Install the dependencies:
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/YasminMuhamad/ai-resume-analyzer](https://github.com/YasminMuhamad/ai-resume-analyzer)
+   cd ai-resume-analyzer
+1. **Install dependencies:**
 
 ```bash
 npm install
 ```
-
-### Development
-
-Start the development server with HMR:
+### Start the development server:
 
 ```bash
 npm run dev
 ```
+Open your browser and navigate to http://localhost:5173.
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
+## 📦 Building for Production
+To build the application for production deployment:
 ```bash
 npm run build
 ```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+The compiled output will be generated in the dist or build directory ready for hosting on Puter.com or any static hosting platform.
