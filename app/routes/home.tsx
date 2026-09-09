@@ -31,7 +31,6 @@ export default function Home() {
     { value: "low", label: "Needs Work (< 70)" },
   ];
 
-  // لإغلاق القائمة عند الضغط خارجها
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -42,7 +41,6 @@ export default function Home() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
   
-  // دالة جلب الـ Resumes بعد الإصلاح
   useEffect(() => {
     const fetchResumes = async () => {
       if (!auth.isAuthenticated) return;
@@ -55,7 +53,6 @@ export default function Home() {
         const parsedResumes = fetchedResumes?.map((item) => {
           const data = typeof item.value === 'string' ? JSON.parse(item.value) : item.value;
           
-          // استخراج الـ id من المفتاح (Key) في حال عدم وجوده بداخل Object الـ JSON
           const extractedId = item.key.replace('resume:', '');
 
           return {
