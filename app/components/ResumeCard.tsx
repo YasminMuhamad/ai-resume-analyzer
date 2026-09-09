@@ -4,25 +4,22 @@ import ScoreCircle from './ScoreCircle'
 import { usePuterStore } from '~/lib/putur';
 
 const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath } }: { resume: Resume }) => {
-  const { fs, auth } = usePuterStore(); // استدعاء auth مباشرة من الـ Store
+  const { fs, auth } = usePuterStore();
   const [resumeUrl, setResumeUrl] = useState('');
 
   useEffect(() => {
     const loadResume = async () => {
-      // 1. إذا لم يكن مسجلاً، فغالباً السيرة هي Sample ورابط الصورة مباشر (موجود بالـ static public folder)
       if (!auth.isAuthenticated) {
         setResumeUrl(imagePath);
         return;
       }
 
-      // 2. إذا كان مسجلاً، يتم قراءة الملف من نظام ملفات Puter fs
       try {
         const blob = await fs.read(imagePath);
         if (blob) {
           const url = URL.createObjectURL(blob);
           setResumeUrl(url);
         } else {
-          // Fallback في حالة عدم وجود الملف بالـ FS
           setResumeUrl(imagePath);
         }
       } catch (error) {
@@ -33,8 +30,8 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
     loadResume();
   }, [imagePath, auth.isAuthenticated, fs]);
 
-  return (
-    <Link to={`/resume/${id}`} className="resume-card animate-in fade-in duration-1000">
+  const cardContent = (
+    <>
       <div className="resume-card-header flex flex-row items-center justify-between gap-4 w-full">
         <div className="flex flex-col gap-2 pl-2">
           {companyName && <h2 className="!text-black font-bold break-words">{companyName}</h2>}
@@ -57,8 +54,22 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
           </div>
         </div>
       )}
+    </>
+  );
+
+  if (!auth.isAuthenticated) {
+    return (
+      <div className="resume-card animate-in fade-in duration-1000 cursor-default select-none">
+        {cardContent}
+      </div>
+    );
+  }
+
+  return (
+    <Link to={`/resume/${id}`} className="resume-card animate-in fade-in duration-1000">
+      {cardContent}
     </Link>
-  )
+  );
 }
 
-export default ResumeCard
+export default ResumeCard;

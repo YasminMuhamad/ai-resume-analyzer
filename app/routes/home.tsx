@@ -161,7 +161,6 @@ export default function Home() {
                     </span>
                   </button>
 
-                  {/* القائمة المنسدلة المصممة */}
                   {isDropdownOpen && (
                     <div className="absolute left-0 right-0 mt-2 bg-white/90 backdrop-blur-md inset-shadow rounded-2xl p-2 z-50 shadow-xl border border-white/50 animate-in fade-in duration-200">
                       {scoreOptions.map((option) => (
