@@ -3,8 +3,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/ai-resume-analyzer/",
+  base: process.env.VERCEL ? "/" : "/ai-resume-analyzer/",
   plugins: [tailwindcss(), reactRouter()],
+  envDir: false,
   resolve: {
     tsconfigPaths: true,
   },

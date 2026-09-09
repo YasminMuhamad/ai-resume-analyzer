@@ -119,7 +119,7 @@ export const usePuterStore = create<PuterStore>((set, get) => {
   const checkAuthStatus = async (): Promise<boolean> => {
     const puter = getPuter();
     if (!puter) {
-      setError("Puter.js not available");
+      // setError("Puter.js not available");
       return false;
     }
 
@@ -142,27 +142,24 @@ export const usePuterStore = create<PuterStore>((set, get) => {
           isLoading: false,
         });
         return true;
-      } else {
-        set({
-          auth: {
-            user: null,
-            isAuthenticated: false,
-            signIn: get().auth.signIn,
-            signOut: get().auth.signOut,
-            refreshUser: get().auth.refreshUser,
-            checkAuthStatus: get().auth.checkAuthStatus,
-            getUser: () => null,
-          },
-          isLoading: false,
-        });
-        return false;
       }
     } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : "Failed to check auth status";
-      setError(msg);
-      return false;
+      console.log("User is visiting as guest");
     }
+
+    set({
+      auth: {
+        user: null,
+        isAuthenticated: false,
+        signIn: get().auth.signIn,
+        signOut: get().auth.signOut,
+        refreshUser: get().auth.refreshUser,
+        checkAuthStatus: get().auth.checkAuthStatus,
+        getUser: () => null,
+      },
+      isLoading: false,
+    });
+    return false;
   };
 
   const signIn = async (): Promise<void> => {
